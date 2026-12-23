@@ -1,0 +1,25 @@
+name: Lean 4 CI
+
+on:
+  push:
+    branches: ["master"]
+  pull_request:
+    branches: ["master"]
+  workflow_dispatch:
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and verify axioms with lean-action
+        uses: leanprover/lean-action@v1
+        with:
+          build-args: "--wfail"
+          lake-check: "paranoid"
+          test: false
+
+      - name: Run symbol machine demo
+        run: lake env lean altwoman.lean

@@ -1,0 +1,6 @@
+name = "fake_proof_machine"
+version = "0.1.0"
+defaultTargets = ["altwoman"]
+
+[[lean_lib]]
+name = "altwoman"
